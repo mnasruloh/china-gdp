@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kekuatan Ekonomi Provinsi China 2011-2023</title>
+  <meta name="description" content="Dashboard GDP 31 provinsi China 2011-2023: tren provinsi teratas, peringkat 2023, pangsa lima wilayah geografis, dan peta pertumbuhan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="intro">
+        <h1>Kekuatan Ekonomi Provinsi China <span>2011-2023</span></h1>
+      </div>
+      <dl class="meta" aria-label="Informasi dataset">
+        <div><dt>Periode</dt><dd>2011-2023</dd></div>
+        <div><dt>Cakupan</dt><dd>31 provinsi</dd></div>
+        <div><dt>Sumber</dt><dd>NBS</dd></div>
+      </dl>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Ganti bahasa">
+        <i class="ri-earth-line" aria-hidden="true"></i>
+        <span id="langLabel">ID</span>
+      </button>
+    </header>
+
+    <div class="layout">
+    <section class="card trend" aria-labelledby="area-title">
+        <div class="card-head">
+          <div>
+            <h2 id="area-title">Tren Total GDP</h2>
+            <p class="card-sub">Akumulasi GDP 31 provinsi 2011-2023 dalam triliun yuan.</p>
+          </div>
+        </div>
+        <div class="chart-box area">
+          <canvas id="areaChart" role="img" aria-label="Area chart total GDP 31 provinsi China 2011 sampai 2023 dalam triliun yuan."></canvas>
+        </div>
+        <p class="callout">Total GDP 31 provinsi pada 2023 sebesar <strong>128,38 triliun yuan</strong>, naik <strong>2,57 kali</strong> sejak 2011.</p>
+      </section>
+
+    <section class="card regions" aria-labelledby="region-title">
+      <div class="card-head">
+        <div>
+          <h2 id="region-title">Pangsa Wilayah</h2>
+          <p class="card-sub">Kontribusi lima wilayah geografis terhadap total GDP 31 provinsi 2023. Pengelompokan dibagi ke dalam lima wilayah geografis, berbeda dari klasifikasi NBS (Four Major Economic Regions), untuk mempermudah perbandingan visual antarwilayah.</p>
+        </div>
+      </div>
+      <div class="donut-box">
+        <canvas id="doughnutChart" role="img" aria-label="Doughnut chart pangsa GDP 2023 untuk lima wilayah geografis China. Timur 38,78 persen."></canvas>
+      </div>
+      <div id="regionLegend" class="region-list"></div>
+    </section>
+
+      <section class="card ranking" aria-labelledby="bar-title">
+        <div class="card-head">
+          <div>
+            <h2 id="bar-title">Top 10 Provinsi Teratas</h2>
+            <p class="card-sub">Sepuluh provinsi dengan GDP terbesar 2023, diurutkan dari yang tertinggi.</p>
+          </div>
+        </div>
+        <div class="chart-box bar">
+          <canvas id="barChart" role="img" aria-label="Bar chart vertikal 10 provinsi dengan GDP terbesar 2023 dalam triliun yuan, diwarnai menurut wilayah."></canvas>
+        </div>
+        <p class="callout">Top 10 provinsi teratas menyumbang <strong>61,09%</strong> total GDP 31 provinsi pada 2023. Separuh daftar ini diisi oleh lima provinsi Timur, yaitu Jiangsu, Shandong, Zhejiang, Fujian, dan Shanghai (32,48%), diikuti satu provinsi Selatan, yaitu Guangdong (10,74%), dan empat provinsi Tengah dan Barat, yaitu Sichuan, Henan, Hubei, dan Hunan (17,87%). Di luar Top 10, 21 provinsi lain hanya berbagi 38,91%.</p>
+      </section>
+    </div>
+
+    <div class="map-row">
+    <section class="card provinces" aria-labelledby="provinces-title">
+      <div class="card-head provinces-head">
+        <div>
+          <h2 id="provinces-title">Peta Pertumbuhan GDP</h2>
+          <p class="card-sub">Warna lebih pekat menunjukkan pertumbuhan lebih cepat.</p>
+        </div>
+      </div>
+      <div id="mapChart" class="map-chart" role="img" aria-label="Peta choropleth pertumbuhan GDP 31 provinsi China 2011-2023 dalam kelipatan. Taiwan, Hong Kong, dan Makau berwarna abu-abu tanpa data."></div>
+      <div class="map-foot">
+        <div class="map-scale">
+          <span id="mapMin">1,6x</span>
+          <span class="map-scale-bar" aria-hidden="true"></span>
+          <span id="mapMax">4,1x</span>
+          <span>pertumbuhan</span>
+        </div>
+        <div class="map-extremes">
+          <span>Tertinggi: <strong id="mapTop">-</strong></span>
+          <span>Terendah: <strong id="mapBottom">-</strong></span>
+        </div>
+      </div>
+      <p class="callout map-callout">Tibet tumbuh paling cepat (4,08x), sedangkan Heilongjiang paling lambat (1,63x). Warna menunjukkan wilayah Barat Daya cenderung tumbuh cepat, sementara Timur Laut melambat.</p>
+    </section>
+
+    <section class="card dumbbell" aria-labelledby="dumbbell-title">
+      <div class="card-head">
+        <div>
+          <h2 id="dumbbell-title">Ukuran Ekonomi</h2>
+          <p class="card-sub">Perbandingan GDP 2011 dan 2023 per provinsi dalam triliun yuan.</p>
+        </div>
+      </div>
+      <div class="chart-box dumbbell">
+        <canvas id="dumbbellChart" role="img" aria-label="Dumbbell chart GDP 2011 dan 2023 per provinsi dalam triliun yuan."></canvas>
+      </div>
+      <p class="callout">Selisih GDP 2011-2023 paling besar ada di Guangdong (+8,39 triliun yuan) dan Jiangsu (+8,12 triliun yuan), sedangkan median kenaikan provinsi 2,09 triliun yuan. Tibet tetap tumbuh 4,08x tetapi hanya bertambah 0,19 triliun yuan, sehingga laju pertumbuhan yang tinggi <strong>belum tentu</strong> menghasilkan kenaikan nominal yang besar.</p>
+    </section>
+    </div>
+
+    <footer class="footer">
+      <p><strong>Sumber data:</strong> NBS Data Platform, 2011-2023. Jumlah GDP 31 provinsi mungkin tidak sama persis dengan GDP nasional karena perbedaan metode penghitungan.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+  <script src="data/china-provinces.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
+
